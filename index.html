@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solar Cell UI - WPS Insert</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fb;
+  --panel: #ffffff;
+  --ink: #101828;
+  --muted: #6b7280;
+  --soft: #d7dce8;
+  --blue: #174bd8;
+  --blue-2: #2c66ff;
+  --nav: #eef1f7;
+  --green: #19a974;
+  --warning: #f59e0b;
+  --dark: #0b1020;
+  --cyan: #2de2ff;
+  --yellow: #ffd166;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #111827;
+  font-family: Inter, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+}
+
+.screen {
+  position: relative;
+  width: 1920px;
+  height: 720px;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,0.96), rgba(255,255,255,0.90) 34%, rgba(255,255,255,0.82)),
+    radial-gradient(900px 460px at 80% 34%, rgba(226, 232, 245, 0.84), rgba(255,255,255,0) 70%),
+    var(--bg);
+  transform-origin: top left;
+}
+
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(90deg, rgba(30, 64, 175, 0.025) 1px, transparent 1px),
+    linear-gradient(rgba(30, 64, 175, 0.018) 1px, transparent 1px);
+  background-size: 42px 42px;
+  opacity: 0.75;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: 22px 64px 44px 72px;
+}
+
+.cockpit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 104px;
+  margin: -22px -64px 0 -72px;
+  padding: 0 64px 0 72px;
+  background:
+    radial-gradient(360px 140px at 86% 0%, rgba(45, 226, 255, 0.22), transparent 72%),
+    linear-gradient(90deg, #0b1020, #101935 68%, #10364b);
+  border-bottom: 1px solid rgba(45, 226, 255, 0.16);
+  color: #f8fbff;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.sun {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 24px rgba(255, 209, 102, 0.74);
+}
+
+.sun::before,
+.sun::after {
+  content: "";
+  position: absolute;
+  inset: -14px 25px;
+  border-radius: 8px;
+  background: var(--yellow);
+}
+
+.sun::after {
+  transform: rotate(90deg);
+}
+
+.ray {
+  position: absolute;
+  inset: -14px 25px;
+  border-radius: 8px;
+  background: var(--yellow);
+}
+
+.ray.one {
+  transform: rotate(45deg);
+}
+
+.ray.two {
+  transform: rotate(-45deg);
+}
+
+.brand-title {
+  font-size: 44px;
+  line-height: 1;
+  font-weight: 840;
+  letter-spacing: 0;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 78px;
+}
+
+.charge-pill {
+  min-width: 224px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border: 1px solid rgba(45, 226, 255, 0.42);
+  border-radius: 28px;
+  background: rgba(19, 33, 58, 0.88);
+  color: #d9e6ff;
+  font-size: 23px;
+  font-weight: 790;
+  transition: border-color 300ms ease, color 300ms ease;
+}
+
+.status-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 18px rgba(25, 169, 116, 0.7);
+}
+
+.clock {
+  min-width: 150px;
+}
+
+.clock-time {
+  color: #f8fbff;
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 820;
+}
+
+.clock-date {
+  margin-top: 8px;
+  color: #9fb0d0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 430px 1fr;
+  gap: 76px;
+  margin-top: 118px;
+  padding-left: 78px;
+}
+
+.metrics {
+  padding-top: 28px;
+}
+
+.power {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.power-value {
+  font-size: 78px;
+  line-height: 0.94;
+  font-weight: 860;
+  letter-spacing: 0;
+}
+
+.power-unit {
+  color: #4b5565;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.caption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 27px;
+  font-weight: 670;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 52px;
+  margin-top: 62px;
+}
+
+.stat-value {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: #182033;
+  font-size: 34px;
+  font-weight: 840;
+  white-space: nowrap;
+}
+
+.stat-unit {
+  color: #667085;
+  font-size: 19px;
+  font-weight: 760;
+}
+
+.stat-label {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 22px;
+  font-weight: 680;
+}
+
+.clear-data {
+  margin-top: 62px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #172554;
+  font: inherit;
+  font-size: 21px;
+  font-weight: 760;
+  cursor: pointer;
+}
+
+.chart-wrap {
+  position: relative;
+  height: 382px;
+  padding: 28px 22px 0 8px;
+}
+
+.bars {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 44px;
+  height: 304px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 64px 0 24px;
+}
+
+.bar-block {
+  width: 92px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.bar-value {
+  min-height: 22px;
+  color: #5f6b80;
+  font-size: 19px;
+  font-weight: 760;
+  white-space: nowrap;
+}
+
+.bar {
+  width: 25px;
+  min-height: 8px;
+  border-radius: 13px 13px 3px 3px;
+  background: linear-gradient(180deg, var(--blue-2), var(--blue));
+  box-shadow: 0 8px 18px rgba(23, 75, 216, 0.24);
+  transition: height 520ms ease;
+}
+
+.bar-label {
+  color: #9aa2b2;
+  font-size: 22px;
+  font-weight: 760;
+}
+
+.bar-block.active .bar {
+  width: 31px;
+  box-shadow: 0 10px 24px rgba(23, 75, 216, 0.34);
+}
+
+.bar-block.active .bar-label {
+  color: #172554;
+}
+
+.chart-baseline {
+  position: absolute;
+  left: 24px;
+  right: 64px;
+  bottom: 86px;
+  height: 1px;
+  background: #e2e7f0;
+}
+
+.language-toggle {
+  position: absolute;
+  z-index: 3;
+  left: 34px;
+  bottom: 30px;
+  width: 74px;
+  height: 74px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #174bd8;
+  box-shadow: 0 12px 26px rgba(23, 75, 216, 0.30);
+  color: #fff;
+  cursor: pointer;
+}
+
+.language-toggle svg {
+  width: 34px;
+  height: 34px;
+  stroke: currentColor;
+}
+
+.language-toggle span {
+  position: absolute;
+  right: -12px;
+  bottom: -4px;
+  min-width: 38px;
+  height: 24px;
+  padding: 0 8px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #0b1020;
+  color: #d9e6ff;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+  </style>
+</head>
+<body>
+<div class="screen" id="screen">
+  <main class="content">
+    <header class="cockpit-header">
+      <div class="brand">
+        <div class="sun"><span class="ray one"></span><span class="ray two"></span></div>
+        <div class="brand-title" data-i18n="brandTitle">Solar Cell</div>
+      </div>
+      <div class="header-right">
+        <div class="charge-pill"><span class="status-dot" id="statusDot"></span><span id="statusText">Charging</span></div>
+        <div class="clock">
+          <div class="clock-time" id="clockTime">--:--</div>
+          <div class="clock-date" id="clockDate">----</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="dashboard" aria-label="Real-time solar generation data">
+      <div class="metrics">
+        <div class="power">
+          <span class="power-value" id="power">104</span>
+          <span class="power-unit">W</span>
+        </div>
+        <div class="caption" data-i18n="powerGenerated">Power generated</div>
+
+        <div class="stat-grid">
+          <div>
+            <div class="stat-value"><span id="today">419</span><span class="stat-unit">Wh</span></div>
+            <div class="stat-label" data-i18n="today">Today</div>
+          </div>
+          <div>
+            <div class="stat-value"><span id="allTime">8.3</span><span class="stat-unit">kWh</span></div>
+            <div class="stat-label" data-i18n="allTime">All time</div>
+          </div>
+        </div>
+
+        <button class="clear-data" type="button" id="clearData" data-i18n="clearData">Clear data</button>
+      </div>
+
+      <div class="chart-wrap">
+        <div class="chart-baseline"></div>
+        <div class="bars" id="bars"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <button class="language-toggle" type="button" id="languageToggle" aria-label="Toggle language">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 15.5A3.5 3.5 0 1 0 12 8a3.5 3.5 0 0 0 0 7.5Z"/>
+      <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.86l.04.04a2 2 0 1 1-2.83 2.83l-.04-.04A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .58 1.7 1.7 0 0 0-.34 1.86V22a2 2 0 1 1-4 0v-.06A1.7 1.7 0 0 0 9 20.4a1.7 1.7 0 0 0-1.86.34l-.04.04a2 2 0 1 1-2.83-2.83l.04-.04A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.58-1 1.7 1.7 0 0 0-1.86-.34H2a2 2 0 1 1 0-4h.06A1.7 1.7 0 0 0 3.6 9a1.7 1.7 0 0 0-.34-1.86l-.04-.04a2 2 0 1 1 2.83-2.83l.04.04A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.58 1.7 1.7 0 0 0 .34-1.86V2a2 2 0 1 1 4 0v.06A1.7 1.7 0 0 0 15 3.6a1.7 1.7 0 0 0 1.86-.34l.04-.04a2 2 0 1 1 2.83 2.83l-.04.04A1.7 1.7 0 0 0 19.4 9c.36.37.73.56 1.1.56H22a2 2 0 1 1 0 4h-.06A1.7 1.7 0 0 0 20.4 15Z"/>
+    </svg>
+    <span id="languageBadge">中</span>
+  </button>
+</div>
+  <script>
+const state = {
+  power: 104,
+  todayWh: 419,
+  allTimeKwh: 8.3,
+  chartWh: [900, 1000, 1100, 1150, 1200, 1250, 1700],
+  isCharging: true,
+  ticks: 0,
+  dataSource: "simulation",
+  language: "en"
+};
+
+const translations = {
+  en: {
+    brandTitle: "Solar Cell",
+    charging: "Charging",
+    notCharging: "Not Charging",
+    powerGenerated: "Power generated",
+    today: "Today",
+    allTime: "All time",
+    clearData: "Clear data",
+    chartToday: "Today",
+    toggleLabel: "Switch to Chinese",
+    badge: "中"
+  },
+  zh: {
+    brandTitle: "太阳能电池",
+    charging: "充电中",
+    notCharging: "未充电",
+    powerGenerated: "当前发电功率",
+    today: "今日",
+    allTime: "累计",
+    clearData: "清除数据",
+    chartToday: "今日",
+    toggleLabel: "Switch to English",
+    badge: "EN"
+  }
+};
+
+const el = {
+  screen: document.getElementById("screen"),
+  power: document.getElementById("power"),
+  today: document.getElementById("today"),
+  allTime: document.getElementById("allTime"),
+  bars: document.getElementById("bars"),
+  statusText: document.getElementById("statusText"),
+  statusDot: document.getElementById("statusDot"),
+  clockTime: document.getElementById("clockTime"),
+  clockDate: document.getElementById("clockDate"),
+  clearData: document.getElementById("clearData"),
+  languageToggle: document.getElementById("languageToggle"),
+  languageBadge: document.getElementById("languageBadge")
+};
+
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value));
+}
+
+function resize() {
+  const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 720);
+  el.screen.style.transform = `scale(${scale})`;
+  document.body.style.width = `${1920 * scale}px`;
+  document.body.style.height = `${720 * scale}px`;
+}
+
+function updateClock() {
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, "0");
+  const mm = String(now.getMinutes()).padStart(2, "0");
+  const yyyy = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  el.clockTime.textContent = `${hh}:${mm}`;
+  el.clockDate.textContent = `${yyyy} / ${month} / ${day}`;
+}
+
+function formatWh(value) {
+  return `${Math.round(value)} Wh`;
+}
+
+function chartValues() {
+  return state.chartWh.concat([state.todayWh]);
+}
+
+function syncAllTimeFromChart() {
+  const totalWh = state.chartWh.reduce((sum, value) => sum + value, 0);
+  state.allTimeKwh = totalWh / 1000;
+}
+
+function renderBars() {
+  const t = translations[state.language];
+  const values = chartValues();
+  const maxValue = Math.max(1, ...values);
+  const maxHeight = 218;
+  el.bars.innerHTML = "";
+  values.forEach((value, index) => {
+    const block = document.createElement("div");
+    block.className = `bar-block${index === values.length - 1 ? " active" : ""}`;
+
+    const valueNode = document.createElement("div");
+    valueNode.className = "bar-value";
+    valueNode.textContent = formatWh(value);
+
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    bar.style.height = `${clamp((value / maxValue) * maxHeight, 8, maxHeight)}px`;
+
+    const label = document.createElement("div");
+    label.className = "bar-label";
+    label.textContent = index === values.length - 1 ? t.chartToday : `${values.length - index - 1}`;
+    block.append(valueNode, bar, label);
+    el.bars.appendChild(block);
+  });
+}
+
+function renderLanguage() {
+  const t = translations[state.language];
+  document.documentElement.lang = state.language === "zh" ? "zh-CN" : "en";
+  document.querySelectorAll("[data-i18n]").forEach((node) => {
+    const key = node.dataset.i18n;
+    node.textContent = t[key];
+  });
+  el.languageBadge.textContent = t.badge;
+  el.languageToggle.setAttribute("aria-label", t.toggleLabel);
+}
+
+function render() {
+  const t = translations[state.language];
+  el.power.textContent = Math.round(state.power);
+  el.today.textContent = Math.round(state.todayWh);
+  el.allTime.textContent = state.allTimeKwh.toFixed(1);
+  if (state.isCharging) {
+    el.statusText.textContent = t.charging;
+    el.statusDot.style.background = "var(--green)";
+    el.statusDot.style.boxShadow = "0 0 18px rgba(25, 169, 116, 0.7)";
+  } else {
+    el.statusText.textContent = t.notCharging;
+    el.statusDot.style.background = "var(--warning)";
+    el.statusDot.style.boxShadow = "0 0 18px rgba(245, 158, 11, 0.72)";
+  }
+  renderLanguage();
+  renderBars();
+}
+
+function applySolarSample(sample) {
+  state.isCharging = Boolean(sample.charging);
+  state.power = clamp(Number(sample.powerW) || 0, 0, 230);
+  state.todayWh = clamp(Number(sample.todayWh) || 0, 0, 9999);
+  if (Array.isArray(sample.chartWh) && sample.chartWh.length === 7) {
+    state.chartWh = sample.chartWh.map((value) => clamp(Number(value) || 0, 0, 9999));
+    syncAllTimeFromChart();
+  } else {
+    state.allTimeKwh = clamp(Number(sample.allTimeKwh) || 0, 0, 99.9);
+  }
+  updateClock();
+  render();
+}
+
+function updatePowerData() {
+  state.ticks += 1;
+  state.isCharging = Math.floor(state.ticks / 5) % 2 === 0;
+  const wave = Math.sin(Date.now() / 4200) * 42 + Math.sin(Date.now() / 1800) * 16;
+  const base = state.isCharging ? 118 : 12;
+  const spread = state.isCharging ? 20 : 7;
+  state.power = clamp(base + wave * (state.isCharging ? 1 : 0.12) + (Math.random() - 0.5) * spread, 0, 230);
+  updateClock();
+  render();
+}
+
+function updateTodayData() {
+  const delta = state.isCharging ? 8 + Math.random() * 18 : Math.random() * 4;
+  state.todayWh = clamp(state.todayWh + delta, 0, 9999);
+  updateClock();
+  render();
+}
+
+function updateHistoryData() {
+  const previous = state.chartWh[state.chartWh.length - 1] || 1000;
+  const next = clamp(previous + (Math.random() - 0.42) * 360, 650, 1900);
+  state.chartWh = state.chartWh.slice(1).concat(next);
+  syncAllTimeFromChart();
+  updateClock();
+  render();
+}
+
+async function pollHttpData() {
+  try {
+    const response = await fetch("http://127.0.0.1:8080/api/solar", { cache: "no-store" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    applySolarSample(await response.json());
+  } catch (error) {
+    console.warn("Solar HTTP source unavailable, switching to simulation.", error);
+    startSimulation();
+  }
+}
+
+function startHttpPolling() {
+  pollHttpData();
+  return setInterval(pollHttpData, 1000);
+}
+
+function startWebSocket() {
+  try {
+    const socket = new WebSocket("ws://127.0.0.1:8080/solar");
+    socket.onmessage = (event) => applySolarSample(JSON.parse(event.data));
+    socket.onerror = () => {
+      console.warn("Solar WebSocket source unavailable, switching to simulation.");
+      socket.close();
+      startSimulation();
+    };
+    socket.onclose = () => {
+      if (state.dataSource === "ws") startSimulation();
+    };
+  } catch (error) {
+    console.warn("Solar WebSocket failed, switching to simulation.", error);
+    startSimulation();
+  }
+}
+
+function startSimulation() {
+  state.dataSource = "simulation";
+  syncAllTimeFromChart();
+  updateClock();
+  render();
+  setInterval(updatePowerData, 1200);
+  setInterval(updateTodayData, 5000);
+  setInterval(updateHistoryData, 12000);
+}
+
+function startDataSource() {
+  const params = new URLSearchParams(window.location.search);
+  const source = params.get("source") || "simulation";
+  const initialLanguage = params.get("lang");
+  if (initialLanguage === "zh" || initialLanguage === "en") {
+    state.language = initialLanguage;
+    render();
+  }
+  state.dataSource = source;
+
+  if (source === "http") {
+    startHttpPolling();
+    return;
+  }
+
+  if (source === "ws") {
+    startWebSocket();
+    return;
+  }
+
+  startSimulation();
+}
+
+el.clearData.addEventListener("click", () => {
+  state.todayWh = 0;
+  state.chartWh = [0, 0, 0, 0, 0, 0, 0];
+  syncAllTimeFromChart();
+  render();
+});
+
+el.languageToggle.addEventListener("click", () => {
+  state.language = state.language === "en" ? "zh" : "en";
+  render();
+});
+
+window.addEventListener("resize", resize);
+resize();
+updateClock();
+syncAllTimeFromChart();
+render();
+startDataSource();
+
+  </script>
+</body>
+</html>
